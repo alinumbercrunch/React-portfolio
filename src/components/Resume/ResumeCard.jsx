@@ -1,26 +1,13 @@
-import React from "react";
-import parse from "html-react-parser";
+const BADGE_CLASSES = "w-24 text-center text-sm py-px border border-zinc-600 rounded-md";
 
-const ResumeCard = ({ badge, title, subTitle, des }) => {
-  return (
-    <div className="w-full py-6 flex flex-col gap-2.5 border-b">
-      {badge === "" ? (
-        <h6 className="w-24 text-center text-sm py-px text-designColor font-semibold border border-zinc-600 rounded-md">
-          May 2024-Present
-        </h6>
-      ) : (
-        <h6 className="w-24 text-center text-sm py-px text-[#999] border border-zinc-600 rounded-md">
-          {badge}
-        </h6>
-      )}
-
-      <h2 className="text-lg font-titelFont text-gray-200 font-medium ">
-        {title}
-      </h2>
-      <p className="text-sm text-[#999] -mt-2">{subTitle}</p>
-      <p className="text-base text-[#999] font-medium pr-10">{parse(des)}</p>
-    </div>
-  );
-};
+// `current` highlights the period badge of the ongoing entry.
+const ResumeCard = ({ period, current = false, title, subTitle, description }) => (
+  <div className="w-full py-6 flex flex-col gap-2.5 border-b">
+    <p className={`${BADGE_CLASSES} ${current ? "text-designColor font-semibold" : "text-[#999]"}`}>{period}</p>
+    <h4 className="text-lg text-gray-200 font-medium">{title}</h4>
+    <p className="text-sm text-[#999] -mt-2">{subTitle}</p>
+    <p className="text-base text-[#999] font-medium pr-10">{description}</p>
+  </div>
+);
 
 export default ResumeCard;

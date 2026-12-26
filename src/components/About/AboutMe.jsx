@@ -1,44 +1,29 @@
-import React from "react";
-import { useTranslation, Trans } from "react-i18next";
+import { Trans, useTranslation } from "react-i18next";
+import { FACTS } from "../../data/about";
 
 const AboutMe = () => {
-  const { t } = useTranslation(); // Ensure hook is correctly called
+  const { t } = useTranslation();
 
   return (
-    <div>
-      <div className="flex pb-6">
-        <div className="w-1/2 text-zinc-400 p-6 borderRight flex flex-col">
-          <div className="py-6">
-            <h2 className="font-semibold mb-1 text-lg">
-              <Trans i18nKey="SelfIntroHeader">Hi there! I'm Ali</Trans>
-            </h2>
-            <p className="text-base leading-6">
-              <Trans i18nKey="SelfIntro">
-                Full Stack Developer and consultant. I love creating web
-                applications from the ground up. <br />
-                My goal is to keep things simple, smooth, and efficient. Whether
-                it's the frontend or backend, I make sure everything works
-                nicely and looks great.
-              </Trans>
-            </p>
-          </div>
+    <div className="flex pb-6">
+      <div className="w-1/2 text-zinc-400 p-6 borderRight flex flex-col">
+        <div className="py-6">
+          <h3 className="font-semibold mb-1 text-lg">{t("about.intro.heading")}</h3>
+          <p className="text-base leading-6">
+            {/* Trans, not t(): the text contains a <br />. */}
+            <Trans t={t} i18nKey="about.intro.body" />
+          </p>
         </div>
-        <div className="w-1/2 p-6">
-          <ul>
-            <li className="aboutRightLi">
-              <span className="aboutRightLiSpan">
-                <Trans i18nKey="Residence">Residence:</Trans>
-              </span>
-              <Trans i18nKey="ResidenceLocation">Japan</Trans>
+      </div>
+      <div className="w-1/2 p-6">
+        <ul>
+          {FACTS.map((id) => (
+            <li key={id} className="aboutRightLi">
+              <span className="aboutRightLiSpan">{t(`about.facts.${id}.label`)}</span>
+              {t(`about.facts.${id}.value`)}
             </li>
-            <li className="aboutRightLi">
-              <span className="aboutRightLiSpan">
-                <Trans i18nKey="Address">Address:</Trans>
-              </span>
-              <Trans i18nKey="AddressLocation">Yokohama</Trans>
-            </li>
-          </ul>
-        </div>
+          ))}
+        </ul>
       </div>
     </div>
   );

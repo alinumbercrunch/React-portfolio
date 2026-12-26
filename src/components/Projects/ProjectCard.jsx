@@ -1,27 +1,13 @@
-import React from "react";
+import { Card, CardCaption, CardImage } from "../Common/MediaCard";
 
-const ProjectCard = ({ title, category, image }) => {
-  return (
-    <div className="w-full py-8 flex flex-col justify-center items-center border-b border-b-zinc-800 transition-transform transform hover:scale-105 group">
-      <div className="w-full h-full mb-3 overflow-hidden relative cursor-pointer group">
-        <img
-          src={image}
-          alt="cardImage"
-          className="w-full h-auto object-cover transition-transform transform group-hover:scale-110"
-        />
-        <div className="w-full h-full absolute top-0 left-0 hover:bg-linear-to-t from-green-600 via-green-600 to-green-200 opacity-20"></div>
-      </div>
-
-      <div className="text-center">
-        <h3 className="font-titleFont text-lg font-semibold  text-designColor">
-          {title}
-        </h3>
-        <p className="text-base text-gray-400 mt-1 group-hover:text-designColor duration-300">
-          {category}
-        </p>
-      </div>
-    </div>
-  );
-};
+// The whole card is one link, so the image needs no alt text of its own.
+const ProjectCard = ({ href, image, title, category }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer">
+    <Card>
+      <CardImage src={image} />
+      <CardCaption title={title} category={category} />
+    </Card>
+  </a>
+);
 
 export default ProjectCard;
