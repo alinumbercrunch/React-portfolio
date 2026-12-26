@@ -1,30 +1,17 @@
-import React from "react";
-import Title from "./Title";
+import SectionTitle from "../Common/SectionTitle";
 import AboutMe from "./AboutMe";
-import MyServices from "./MyServices";
-import FunFact from "./FunFact";
-import { Trans } from "react-i18next";
+import FunFacts from "./FunFacts";
+import Services from "./Services";
 
-const About = () => {
-  return (
-    <section id="about" className="w-full">
-      <Title
-        title={<Trans i18nKey="AboutTitle">About</Trans>}
-        subTitle={<Trans i18nKey="MeTitle">Me</Trans>}
-      />
-      <AboutMe />
-      <Title
-        title={<Trans i18nKey="FunTitle">Fun</Trans>}
-        subTitle={<Trans i18nKey="FactTitle">Fact</Trans>}
-      />
-      <FunFact />
-      <Title
-        title={<Trans i18nKey="MyTitle">My</Trans>}
-        subTitle={<Trans i18nKey="ExpertiseTitle">Area of Expertise</Trans>}
-      />
-      <MyServices />
-    </section>
-  );
-};
+const About = () => (
+  <section id="about" className="w-full">
+    <SectionTitle titleKey="about.title" />
+    <AboutMe />
+    <SectionTitle titleKey="about.funFacts.title" />
+    <FunFacts />
+    <SectionTitle titleKey="about.services.title" />
+    <Services />
+  </section>
+);
 
 export default About;

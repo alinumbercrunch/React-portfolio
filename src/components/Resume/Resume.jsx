@@ -1,26 +1,14 @@
-import React from "react";
-import Title from "../About/Title";
-import Education from "./Education";
+import SectionTitle from "../Common/SectionTitle";
 import Skills from "./Skills";
-import { Trans } from "react-i18next";
+import Timeline from "./Timeline";
 
-const Resume = () => {
-  return (
-    <section id="resume">
-      <Title
-        title={<Trans i18nKey="MyTitle">My</Trans>}
-        subTitle={<Trans i18nKey="SkillsTitle">Skills</Trans>}
-      />
-
-      <Skills />
-      <Title
-        title={<Trans i18nKey="MyTitle">My</Trans>}
-        subTitle={<Trans i18nKey="ResumeTitle">Resume</Trans>}
-      />
-
-      <Education />
-    </section>
-  );
-};
+const Resume = () => (
+  <section id="resume">
+    <SectionTitle titleKey="resume.skillsTitle" />
+    <Skills />
+    <SectionTitle titleKey="resume.resumeTitle" />
+    <Timeline />
+  </section>
+);
 
 export default Resume;
